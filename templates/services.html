@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  <section class="cta-section section-padding section-bg" >
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-12 col-12 text-center mb-4">
+                            <h2>Our Services</h2>
+							<p>At teeMusic Recording Studio, we provide a full range of audio production services designed 
+				to help artists, producers and creators bring their musical ideas to life. Whether you are 
+				a beginner or an established musician, our studio offers the right tools and expertise to 
+				elevate your sound.</p>
+                        </div>
+						{% for service in services %}
+
+                        <div class="col-lg-4 col-md-6 col-12 mb-4 mb-lg-0">
+                            <div class="custom-block-wrap">
+                                <img src="../static/{{ service.image_url }}" class="custom-block-image img-fluid" alt="{{ service.title }}">
+
+                                <div class="custom-block">
+                                    <div class="custom-block-body">
+                                        <h5 class="mb-3">{{ service.title }}</h5>
+                                        <p>{{ service.description }}</p>
+                                    </div>
+
+                                    <a href="/bookings" class="custom-btn btn">Book now</a>
+                                </div>
+                            </div>
+                        </div> 
+						{% endfor %}
+                       
+
+                    </div>
+                </div>
+            </section>
+
+
+{% endblock %}
